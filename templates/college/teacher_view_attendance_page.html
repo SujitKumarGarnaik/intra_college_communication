@@ -1,0 +1,65 @@
+{% extends 'college/teacherbase.html' %}
+{% block content %}
+
+<head>
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <style media="screen">
+    a:link {
+      text-decoration: none;
+    }
+
+    h6 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .row {
+      margin: 100px auto;
+    }
+
+    .panel-heading {
+      background-color: #337ab7 !important;
+      color: white !important;
+    }
+
+    .table th, .table td {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<div class="container">
+  <div class="row">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h6 class="panel-title">
+          Attendance of Class <strong>{{ cl }}</strong> on <strong>{{ date }}</strong>
+        </h6>
+      </div>
+      <table class="table table-hover table-striped table-bordered" id="dev-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Student Roll</th>
+            <th>Present/Absent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for attendancedata, studentdata in mylist %}
+          <tr>
+            <td>{{ studentdata.get_name }}</td>
+            <td>{{ studentdata.roll }}</td>
+            <td>{{ attendancedata.present_status }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

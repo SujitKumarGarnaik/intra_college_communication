@@ -1,0 +1,19 @@
+{% extends 'college/homebase.html' %}
+
+{% block content %}
+<br>
+<br>
+<!-- Jumbotron Section: Provides introductory content and buttons for Teacher Login/Signup -->
+<div class="jumbotron" style="margin-bottom:0px;">
+  <h1 class="display-4">Teacher Login Panel</h1> <!-- Title -->
+  <p class="lead">Welcome to School Management System.</p> <!-- Subheading -->
+  <hr class="my-4"> <!-- Horizontal Line -->
+  <p>Please select any to continue...</p> <!-- Instructions to the User -->
+  <p class="lead">
+    <!-- Apply Now Button -->
+    <a class="btn btn-danger btn-lg" href="{% url 'teachersignup' %}" role="button">Apply Now</a> <!-- Link to teacher signup -->
+    <!-- Login Button -->
+    <a class="btn btn-success btn-lg" href="{% url 'teacherlogin' %}" role="button">Login</a> <!-- Link to teacher login -->
+  </p>
+</div>
+{% endblock content %}

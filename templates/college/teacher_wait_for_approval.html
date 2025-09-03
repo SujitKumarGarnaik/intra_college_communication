@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Teacher Approval Pending - SMS</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .jumbotron {
+      margin-top: 60px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 40px;
+    }
+
+    .jumbotron h1 {
+      text-align: center;
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    .btn-center {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .logout_btn {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .logout_btn:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+
+<body>
+  {% include "college/navbar.html" %}
+
+  <div class="container">
+    <div class="jumbotron">
+      <h1 class="display-4">
+        Hello {% if request.user.is_authenticated %}{{ request.user.username }}{% else %}Guest{% endif %},
+      </h1>
+      
+      <p class="lead">
+        Your teacher account is currently awaiting admin approval.
+        <br><br>
+        Please be patient while our team verifies your information.
+        You’ll gain access once it’s approved.
+      </p>
+      <hr class="my-4">
+      <p class="text-center">Thank you for your understanding!</p>
+      <div class="btn-center">
+        <form method="POST" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="logout_btn">Logout</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {% include "college/footer.html" %}
+</body>
+
+</html>

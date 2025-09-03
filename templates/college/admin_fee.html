@@ -1,0 +1,68 @@
+{% extends 'college/adminbase.html' %}
+
+{% block content %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+  a:link { text-decoration: none; }
+  h6 { text-align: center; }
+  .row { margin: 100px; }
+</style>
+
+<div class="container">
+  <div class="row">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h6 class="panel-title">FEE OF STUDENTS</h6>
+      </div>
+
+      <table class="table table-striped table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>Semester</th>
+            <th>View Dues</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Semester 1</td>
+            <td><a class="btn btn-danger btn-sm" href="{% url 'admin_view_fee' 1 %}">View</a></td>
+          </tr>
+          <tr>
+            <td>Semester 2</td>
+            <td><a class="btn btn-danger btn-sm" href="{% url 'admin_view_fee' 2 %}">View</a></td>
+          </tr>
+          <tr>
+            <td>Semester 3</td>
+            <td><a class="btn btn-danger btn-sm" href="{% url 'admin_view_fee' 3 %}">View</a></td>
+          </tr>
+          <tr>
+            <td>Semester 4</td>
+            <td><a class="btn btn-danger btn-sm" href="{% url 'admin_view_fee' 4 %}">View</a></td>
+          </tr>
+          <tr>
+            <td>Semester 5</td>
+            <td><a class="btn btn-danger btn-sm" href="{% url 'admin_view_fee' 5 %}">View</a></td>
+          </tr>
+          <tr>
+            <td>Semester 6</td>
+            <td><a class="btn btn-danger btn-sm" href="{% url 'admin_view_fee' 6 %}">View</a></td>
+          </tr>
+          <tr>
+            <td>Semester 7</td>
+            <td><a class="btn btn-danger btn-sm" href="{% url 'admin_view_fee' 7 %}">View</a></td>
+          </tr>
+          <tr>
+            <td>Semester 8</td>
+            <td><a class="btn btn-danger btn-sm" href="{% url 'admin_view_fee' 8 %}">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,67 @@
+{% extends 'school/teacherbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<head>
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <style>
+    h6 {
+      text-align: center;
+    }
+
+    .row {
+      margin: 100px;
+    }
+
+    .btnSubmit {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="container">
+    <div class="row">
+      <div class="panel panel-primary">
+        <div class="panel-heading">
+          <h6 class="panel-title">Attendance</h6>
+        </div>
+
+        <table class="table table-hover table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Present/Absent</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for form in formset %}
+            <tr>
+              <td>
+                {{ form.student_name }}
+              </td>
+              <td>
+                {% render_field form.present_status class="form-control" %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div style="margin: 20px;">
+          {% render_field date_form.date class="form-control" placeholder="Enter Date mm/dd/yyyy" %}
+        </div>
+
+        <div style="margin-left: 50px; margin-bottom: 20px;">
+          <input type="submit" class="btn btn-success" value="Submit Attendance">
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+{% endblock content %}

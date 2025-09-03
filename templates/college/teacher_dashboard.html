@@ -1,0 +1,68 @@
+{% extends 'college/teacherbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Optional: Move this to 'teacherbase.html' or a separate block -->
+<head>
+  <style>
+    .alert {
+      margin-left: 25%;
+      margin-right: 25%;
+      padding: 20px;
+      background-color: #f44336;
+      color: white;
+    }
+
+    .w3-panel p {
+      padding-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .closebtn {
+      margin-left: 15px;
+      color: white;
+      font-weight: bold;
+      float: right;
+      font-size: 22px;
+      line-height: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .closebtn:hover {
+      color: black;
+    }
+  </style>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+</head>
+
+<br>
+
+{% include 'college/teacher_dashboard_cards.html' %}
+
+<br><br>
+
+<div class="w3-panel w3-black">
+  <p>Notice Board</p>
+</div>
+
+<br>
+
+{% if notice %}
+  {% for n in notice %}
+    <div class="alert">
+      <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+      <strong>Posted on {{ n.date }}</strong><br>
+      <b>By : {{ n.by }}</b><br>
+      {{ n.message }}
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="alert" style="background-color: #2196F3;">
+    <strong>No current notices.</strong>
+  </div>
+{% endif %}
+
+{% endblock content %}

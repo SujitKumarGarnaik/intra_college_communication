@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>IntraCollege - Django</title>
+
+  <style media="screen">
+    .jumbotron {
+      margin-top: 0px;
+      margin-bottom: 0px;
+      text-align: center;
+    }
+
+    .jumbotron h1 {
+      text-align: center;
+    }
+
+    .alert {
+      margin: 0px;
+    }
+
+    .btn-center {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .logout_btn {
+      background-color: rgb(220, 48, 48);
+      color: white;
+      padding: 10px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .logout_btn:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+
+<body>
+  {% include "college/navbar.html" %}
+  <br>
+  <br>
+
+  <div class="jumbotron">
+    <h1 class="display-4">Hello {{ request.user.first_name }},</h1>
+    <p class="lead">Your account has not been approved yet!<br><br>Our administrative team will review it soon.<br><br>Once approved, you'll gain access to the system.</p>
+    <p class="lead">Thank you for signing up. We'll see you soon.</p>
+    <hr class="my-4">
+    <p>Please check back later.</p>
+    <div class="btn-center">
+      <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout_btn">Logout</button>
+      </form>
+    </div>
+  </div>
+
+  {% include "college/footer.html" %}
+</body>
+
+</html>

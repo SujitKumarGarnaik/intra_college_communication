@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>IntraCollege - Django</title>
+  <style type="text/css">
+    body {
+      color: #aa082e;
+      background-color: #b6bde7;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    a:link {
+      text-decoration: none;
+    }
+
+    .note {
+      text-align: center;
+      height: 80px;
+      background: -webkit-linear-gradient(left, #343a40, #607d8b);
+      color: #fff;
+      font-weight: bold;
+      line-height: 80px;
+    }
+
+    .form-content {
+      padding: 5%;
+      border: 1px solid #ced4da;
+      margin-bottom: 2%;
+    }
+
+    .form-control {
+      border-radius: 1.5rem;
+    }
+
+    .btnSubmit {
+      border: none;
+      border-radius: 1.5rem;
+      padding: 1%;
+      width: 20%;
+      cursor: pointer;
+      background: #4caf50;
+      color: #fff;
+    }
+  </style>
+
+</head>
+
+<body>
+  {% include "college/navbar.html" %}
+  <br><br><br><br>
+
+  <!--- signup page for student  ---------->
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="container register-form">
+      <div class="form">
+        <div class="note">
+          <p>Student SignUp Page</p>
+        </div>
+  
+        <div class="form-content">
+          <div class="row">
+            <!-- First Name Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field user_form.first_name class="form-control" placeholder="First Name" %}
+              </div>
+            </div>
+  
+            <!-- Last Name Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field user_form.last_name class="form-control" placeholder="Last Name" %}
+              </div>
+            </div>
+          </div>
+  
+          <div class="row">
+            <!-- Password Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field user_form.password class="form-control" type="password" placeholder="Password" %}
+              </div>
+            </div>
+  
+            <!-- Confirm Password Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <input type="password" id="confirm_password" class="form-control" placeholder="Confirm Password" name="confirm_password" required>
+              </div>
+            </div>
+          </div>
+  
+          <div class="row">
+            <!-- Username Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field user_form.username class="form-control" placeholder="Username" %}
+              </div>
+            </div>
+  
+            <!-- Roll Number Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field extra_form.roll class="form-control" placeholder="Roll Number" %}
+              </div>
+            </div>
+          </div>
+  
+          <div class="row">
+            <!-- Mobile Number Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field extra_form.mobile class="form-control" placeholder="Mobile Number" %}
+              </div>
+            </div>
+  
+            <!-- Department Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field extra_form.department class="form-control" %}
+              </div>
+            </div>
+          </div>
+  
+          <div class="row">
+            <!-- Fee Status Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field extra_form.fee_status class="form-control" %}
+              </div>
+            </div>
+  
+            <!-- Fee Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field extra_form.fee class="form-control" placeholder="Fee" %}
+              </div>
+            </div>
+          </div>
+  
+          <div class="row">
+            <!-- Semester Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field extra_form.semester class="form-control" %}
+              </div>
+            </div>
+  
+            <!-- Profile Picture Field -->
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field extra_form.profile_pic class="form-control" %}
+              </div>
+            </div>
+          </div>
+  
+          <button type="submit" class="btnSubmit">SignUp</button>
+          <div class="text-center">Already have an account? <a href="{% url 'studentlogin' %}">Login here</a></div>
+        </div>
+      </div>
+    </div>
+  </form>
+  
+
+
+  {% include "college/footer.html" %}
+</body>
+
+</html>

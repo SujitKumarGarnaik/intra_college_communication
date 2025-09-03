@@ -1,0 +1,77 @@
+{% extends 'college/adminbase.html' %}
+
+{% block content %}
+
+<head>
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <style media="screen">
+    a:link {
+      text-decoration: none;
+    }
+
+    h6 {
+      text-align: center;
+    }
+
+    .row {
+      margin: 100px;
+    }
+
+    /* Style for the back button */
+    .btn-back {
+      background-color: #007bff;  
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      text-align: center;
+      display: inline-block;
+      text-decoration: none;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn-back:hover {
+      background-color: #668ab7;  /* Darker blue for hover effect */
+      transform: translateY(-2px);  /* Slight lift effect on hover */
+    }
+
+    .btn-back:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(54, 101, 151, 0.25);
+    }
+  </style>
+</head>
+
+<div class="container">
+  <div class="row">
+    <div class="panel panel-primary">
+      <div class="panel-heading">
+        <h6 class="panel-title">Teachers Salary</h6>
+      </div>
+
+      <table class="table table-hover table-striped table-bordered" id="dev-table">
+        <thead>
+          <tr>
+            <th>Teacher's Name</th>
+            <th>Salary</th>
+          </tr>
+        </thead>
+        {% for t in teachers %}
+        <tr>
+          <td>{{ t.get_name }}</td>
+          <td>${{ t.salary }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <a href="{% url 'admin_teacher' %}" class="btn-back">
+    Back to Teacher
+  </a>
+</div>
+
+{% endblock content %}
